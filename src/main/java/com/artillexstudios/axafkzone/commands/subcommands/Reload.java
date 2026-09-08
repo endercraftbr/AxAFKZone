@@ -1,5 +1,6 @@
 package com.artillexstudios.axafkzone.commands.subcommands;
 
+import com.artillexstudios.axafkzone.schedulers.GlobalRewardScheduler;
 import com.artillexstudios.axafkzone.utils.FileUtils;
 import com.artillexstudios.axafkzone.utils.NumberUtils;
 import com.artillexstudios.axapi.utils.StringUtils;
@@ -31,6 +32,7 @@ public enum Reload {
 
         NumberUtils.reload();
         FileUtils.loadAll();
+        GlobalRewardScheduler.reload();
 
         Bukkit.getConsoleSender().sendMessage(StringUtils.formatToString("&#CC0055╚ &#FF8855Successful reload!"));
         MESSAGEUTILS.sendLang(sender, "reload.success");

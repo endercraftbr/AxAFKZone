@@ -232,6 +232,14 @@ public class Zone {
         }
         if (chances.isEmpty()) return rewardList;
 
+        if (rollAmount == -1) {
+            rewardList.addAll(RandomUtils.rollIndependent(new ArrayList<>(chances.keySet())));
+            for (Reward reward : rewardList) {
+                reward.run(player);
+            }
+            return rewardList;
+        }
+
         for (int i = 0; i < rollAmount; i++) {
             Reward sel = RandomUtils.randomValue(chances);
             rewardList.add(sel);
@@ -289,5 +297,9 @@ public class Zone {
 
     public int getTicks() {
         return ticks;
+    }
+
+    public ConcurrentHashMap<Player, Integer> getZonePlayers() {
+        return zonePlayers;
     }
 }
